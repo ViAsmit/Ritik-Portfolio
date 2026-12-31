@@ -1,0 +1,27 @@
+version: 1
+
+project:
+  name: ritik-portfolio
+  root: .
+  framework: static
+
+source:
+  remote: origin
+  branch: main
+  local_changes: ask
+
+build:
+  runtime: node@24
+  output: .
+  network: install_only
+  env: {}
+
+target:
+  provider: aws
+  account_id: "687185077681"
+  region: ap-south-1
+  service: s3-cloudfront
+  routing: multi_page
+
+releases:
+  retain: 10
